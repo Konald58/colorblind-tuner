@@ -5,6 +5,8 @@ All notable changes to this project are documented here, following
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-23
+
 ### Added
 - Windows support. The page tells you which Color filters settings to change and when.
   Without an Intensity slider the test is shorter and tries each filter once.
