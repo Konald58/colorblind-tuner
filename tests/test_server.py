@@ -1,6 +1,5 @@
 import http.client
 import json
-import os
 import random
 import signal
 import threading
@@ -195,7 +194,7 @@ def test_a_stop_signal_mid_run_restores(tmp_path, number):
     def start_then_stop():
         api(web, "start")
         changed.append(screen.state != BEFORE)
-        os.kill(os.getpid(), number)
+        signal.raise_signal(number)  # os.kill would end the whole test run on Windows
 
     before = signal.getsignal(number)
     threading.Timer(0.1, start_then_stop).start()

@@ -90,6 +90,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, content_type, body)
 
     def do_POST(self) -> None:
+        # Read first: Windows drops the reply when a connection closes with data unread.
+        sent = self._sent()
         if not self._host_allowed():
             return
         action = self.path.removeprefix("/api/")
@@ -97,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._fail(404, "That page does not exist.")
         if not self._is_token(self.headers.get("X-Tuner-Token", "")):
             return self._fail(403, "This page is out of date. Reload it.")
-        body = self._body()
+        body = self._body(sent)
         if body is not None:
             self._run(action, body)
 
@@ -111,16 +113,23 @@ class Handler(BaseHTTPRequestHandler):
         self._fail(403, "Request refused.")
         return False
 
-    def _body(self) -> dict | None:
-        """The JSON object sent, or None after an error reply."""
+    def _sent(self) -> bytes | None:
+        """What was sent, one byte past the limit at most. None if its length makes no sense."""
         try:
             length = int(self.headers.get("Content-Length") or 0)
-            if length < 0:
+        except ValueError:
+            return None
+        return self.rfile.read(min(length, MAX_BODY + 1)) if length >= 0 else None
+
+    def _body(self, sent: bytes | None) -> dict | None:
+        """The JSON object sent, or None after an error reply."""
+        try:
+            if sent is None:
                 raise ValueError
-            if length > MAX_BODY:
+            if len(sent) > MAX_BODY:
                 self._fail(413, "That request is too large.")
                 return None
-            data = json.loads(self.rfile.read(length) or b"{}")
+            data = json.loads(sent or b"{}")
             if not isinstance(data, dict):
                 raise ValueError
         except ValueError:
