@@ -2,7 +2,7 @@ import ctypes
 
 import pytest
 
-from colorblind_tuner import __main__, filters, run, server, session, wording
+from colorblind_tuner import __main__, filters, run, server, session, summary, wording
 
 
 @pytest.fixture(autouse=True)
@@ -21,7 +21,7 @@ def never_touch_the_real_mac(monkeypatch, tmp_path):
 
 
 def _pretend(monkeypatch, name):
-    for module in (run, server, session, wording):
+    for module in (run, server, session, summary, wording):
         monkeypatch.setattr(module, "system", lambda: getattr(wording, name))
     monkeypatch.setattr(__main__, "ON_MAC", name == "MAC")
     monkeypatch.setattr(__main__, "ON_WINDOWS", name == "WINDOWS")

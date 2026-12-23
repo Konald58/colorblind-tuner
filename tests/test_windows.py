@@ -8,7 +8,7 @@ from observers import drive
 from people import helped_by_red
 
 from colorblind_tuner import __main__ as cli
-from colorblind_tuner import wording
+from colorblind_tuner import summary, wording
 from colorblind_tuner.app import App
 from colorblind_tuner.filters import FilterUnavailable, MacFilter, ManualFilter
 from colorblind_tuner.records import Progress, Records
@@ -119,3 +119,7 @@ def test_a_real_windows_computer_is_recognized():
     assert cli.ON_WINDOWS
     with pytest.raises(FilterUnavailable):
         MacFilter()
+
+
+def test_no_filter_is_named_the_way_windows_spells_it(windows):
+    assert summary._setting(None) == "Color filters off"
