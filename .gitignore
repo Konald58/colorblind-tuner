@@ -1,0 +1,15 @@
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.coverage
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+CLAUDE.local.md

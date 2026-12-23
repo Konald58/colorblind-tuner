@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-system="__SYSTEM__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="tuner-token" content="__TOKEN__">
+  <title>Colorblind Tuner</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <p id="demo" hidden>Demo: your screen filter is never changed. Leave your own
+      settings as they are. Any steps shown are only examples.</p>
+
+    <section id="setup">
+      <h1>Colorblind Tuner</h1>
+      <p>This finds two screen settings for your eyes: the best one for telling colors
+        apart, and the one closest to how other people see them.</p>
+      <ul>
+        <li>It takes 30 to 45 minutes. You can stop any time and finish later. A break
+          is the best moment to stop.</li>
+        <li>It starts with three practice questions.</li>
+        <li>It is meant to get hard. When you do well, the next one is harder, until you
+          cannot tell. Missing many is normal, not a bad score.</li>
+      </ul>
+      <p>Before you start, tick each line.</p>
+      <label data-only="mac"><input type="checkbox" class="check"> Night Shift is off.</label>
+      <label data-only="mac"><input type="checkbox" class="check"> True Tone is off.</label>
+      <label data-only="windows"><input type="checkbox" class="check"> Night light is off.</label>
+      <label data-only="windows"><input type="checkbox" class="check"> Adaptive color is off,
+        if this PC has it.</label>
+      <label><input type="checkbox" class="check"> Screen brightness is fixed, with
+        automatic brightness off.</label>
+      <label><input type="checkbox" class="check"> I am sitting at my usual distance.</label>
+      <fieldset data-only="windows">
+        <legend>Your Color filters settings</legend>
+        <p>Write these down, so you can put them back after the test: on or off, which
+          filter, and where Intensity and Color boost are, if you have them. If you started
+          this test before, keep your first note. What is set now may be from the test.</p>
+        <p>Then turn Color filters on and pick a red-green filter. Is there an Intensity
+          slider below the list?</p>
+        <p><a href="ms-settings:easeofaccess-colorfilter">Open the Color filters settings</a></p>
+        <label><input type="radio" name="sliders" value="yes"> Yes, there is a slider.</label>
+        <label><input type="radio" name="sliders" value="no"> No. The test will be shorter,
+          with each filter at its one strength.</label>
+      </fieldset>
+      <p id="unfinished" hidden></p>
+      <button id="resume" class="go" disabled hidden>Continue my unfinished test</button>
+      <button id="start" class="go" disabled>Start a new test</button>
+      <button id="last" hidden>Show my last result</button>
+      <button id="past" hidden>See my past runs</button>
+      <button id="setup-restore" hidden>Restore my earlier filter setting</button>
+      <p id="setup-applied" aria-live="polite"></p>
+      <div id="setup-history"></div>
+    </section>
+
+    <div id="status" hidden>
+      <div id="bar" role="progressbar" aria-label="Test done" aria-valuemin="0"
+        aria-valuemax="100"><div id="bar-fill"></div></div>
+      <p id="time"></p>
+    </div>
+
+    <section id="trial" hidden>
+      <p id="feedback" aria-live="polite"></p>
+      <p id="progress"></p>
+      <p>Which side has the patches that look different?</p>
+      <canvas id="field" aria-label="Field of round patches"></canvas>
+      <div class="pad">
+        <button data-side="up" class="up">Up</button>
+        <button data-side="left" class="left">Left</button>
+        <button data-side="right" class="right">Right</button>
+        <button data-side="down" class="down">Down</button>
+      </div>
+      <button data-side="">Cannot tell (Space)</button>
+      <p>Use the arrow keys or the buttons.</p>
+    </section>
+
+    <section id="name" hidden>
+      <p id="name-progress"></p>
+      <p>What color is this? Go with your first thought.</p>
+      <div id="swatch-frame"><canvas id="swatch" aria-label="One color"></canvas></div>
+      <div id="names"></div>
+      <button id="unsure">Not sure (Space)</button>
+      <p>Click a name or press its number.</p>
+    </section>
+
+    <section id="pause" hidden>
+      <h2 id="pause-title"></h2>
+      <p id="pause-text"></p>
+      <ol id="pause-steps"></ol>
+      <p id="pause-link" data-only="windows"><a href="ms-settings:easeofaccess-colorfilter">Open
+        the Color filters settings</a></p>
+      <p id="countdown" aria-live="polite"></p>
+      <button id="continue">Continue</button>
+    </section>
+
+    <section id="result" hidden>
+      <h2 id="result-title"></h2>
+      <p id="result-warning" role="alert" hidden></p>
+      <div id="result-top"></div>
+      <div id="result-use">
+        <h3>1. Best for telling colors apart</h3>
+        <ol id="result-steps"></ol>
+        <button id="apply" hidden>Apply it for me</button>
+      </div>
+      <div id="result-natural">
+        <h3>2. Closest to what others see</h3>
+        <p id="natural-text"></p>
+        <ol id="natural-steps"></ol>
+        <button id="apply-natural" hidden>Apply this one for me</button>
+      </div>
+      <p id="applied" aria-live="polite"></p>
+      <button id="restore" hidden>Restore my earlier setting</button>
+      <p id="result-reminder"></p>
+      <div id="result-charts"></div>
+      <div id="result-history"></div>
+      <details id="result-details">
+        <summary>Every number from this test</summary>
+        <ul id="result-lines"></ul>
+      </details>
+      <button id="again">Back to the first page</button>
+    </section>
+
+    <button id="stop" hidden>Stop for now</button>
+  </main>
+  <script src="/result.js"></script>
+  <script src="/history.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
